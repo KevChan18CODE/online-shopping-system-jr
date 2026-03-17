@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品详情</title>
+</head>
+<body>
+
+<h1>商品详情</h1>
+
+<div th:if="${product != null}">
+    <p><strong>商品名称：</strong><span th:text="${product.name}"></span></p>
+    <p><strong>价格：</strong><span th:text="${product.price}"></span></p>
+    <p><strong>库存：</strong><span th:text="${product.stock}"></span></p>
+    <p><strong>分类：</strong><span th:text="${product.category}"></span></p>
+    <p><strong>商品简介：</strong><span th:text="${product.description}"></span></p>
+
+    <div>
+        <p><strong>商品图片：</strong></p>
+
+        <img th:if="${product.imageUrl != null and product.imageUrl != ''}"
+             th:src="${product.imageUrl}"
+             alt="商品图片"
+             width="300"/>
+
+        <p th:if="${product.imageUrl == null or product.imageUrl == ''}">
+            暂无图片
+        </p>
+    </div>
+
+    <br>
+
+    <form th:action="@{/cart/add}" method="post">
+        <input type="hidden" name="productId" th:value="${product.id}">
+        <input type="number" name="quantity" value="1" min="1">
+        <button type="submit">加入购物车</button>
+    </form>
+</div>
+
+<br>
+<a th:href="@{/products}">返回商品列表</a>
+<br><br>
+<a th:href="@{/}">返回首页</a>
+
+</body>
+</html>

@@ -1,0 +1,19 @@
+﻿<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>个人中心</title>
+</head>
+<body>
+    <h1>个人中心</h1>
+
+    <p><strong>用户名：</strong><span th:text="${user.username}"></span></p>
+    <p><strong>邮箱：</strong><span th:text="${user.email}"></span></p>
+
+    <hr>
+
+    <p><a th:href="@{/}">返回首页</a></p>
+    <p><a th:href="@{/cart}">我的购物车</a></p>
+    <p><a th:href="@{/logout}">退出登录</a></p>
+</body>
+</html>

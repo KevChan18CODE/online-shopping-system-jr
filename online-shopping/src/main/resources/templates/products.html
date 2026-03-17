@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>商品列表</title>
+</head>
+<body>
+
+<h1>商品列表</h1>
+
+<div th:if="${products == null or #lists.isEmpty(products)}">
+    <p>当前没有商品。</p>
+</div>
+
+<div th:if="${products != null and !#lists.isEmpty(products)}">
+    <table border="1" cellpadding="10" cellspacing="0">
+        <thead>
+        <tr>
+            <th>商品名称</th>
+            <th>价格</th>
+            <th>库存</th>
+            <th>分类</th>
+            <th>操作</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:each="product : ${products}">
+            <td th:text="${product.name}"></td>
+            <td th:text="${product.price}"></td>
+            <td th:text="${product.stock}"></td>
+            <td th:text="${product.category}"></td>
+            <td>
+                <a th:href="@{/products/{id}(id=${product.id})}">查看详情</a>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+<br>
+<a th:href="@{/}">返回首页</a>
+
+</body>
+</html>
